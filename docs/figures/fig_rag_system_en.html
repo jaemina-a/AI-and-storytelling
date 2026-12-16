@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Structure of the RAG system</title>
+<style>
+@page { size: 1100px 588px; margin: 0; }
+:root{
+  --ink:#1d2733; --sub:#5b6673; --line:#c9d0d8; --fixed:#eef1f4; --fixed-b:#9aa5b1;
+  --navy:#22324a; --acc:#c8432f; --acc-bg:#fdf1ee; --grn:#24745a; --grn-bg:#ecf6f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1100px;height:588px;background:#fff}
+body{font-family:"Helvetica Neue","Arial",sans-serif;color:var(--ink);position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box{position:absolute;border-radius:10px;border:1.6px solid var(--navy);background:#fff;padding:10px 13px}
+.box h4{font-size:16.5px;font-weight:700;letter-spacing:-0.2px;margin-bottom:6px;white-space:nowrap}
+.num{display:inline-block;width:23px;height:23px;border-radius:50%;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-align:center;line-height:23px;margin-right:7px}
+.tag{font-weight:600;font-size:12px;color:var(--sub);margin-left:7px}
+p,li{font-size:13.6px;line-height:1.45;color:#2d3946}
+*{word-break:normal}
+.k{color:var(--sub);font-size:12.6px}
+.fixedbox{background:var(--fixed);border-color:var(--fixed-b)}
+.accbox{border-color:var(--acc);border-width:2px}
+.accbox .num{background:var(--acc)}
+.grnbox{border-color:var(--grn);background:var(--grn-bg)}
+.grnbox .num{background:var(--grn)}
+.card{border:1px solid #d5dae0;border-radius:8px;background:#fff;padding:7px 9px;margin-top:7px}
+.card .it{font-size:14px;font-weight:700}
+.fact{font-size:12.8px;line-height:1.4;color:#2d3946;background:#f6f7f8;border-radius:5px;padding:4px 7px;margin:5px 0 4px}
+.fact b{color:var(--sub);margin-right:5px}
+.ver{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px dashed #dfe3e8}
+.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#f1ede6;box-shadow:0 0 0 1.3px var(--line);position:relative}
+.avatar img{position:relative}
+.ver .who{font-size:13.2px;font-weight:700}
+.ver .how{font-size:12.4px;color:var(--sub);margin-left:4px}
+.ver .tx{font-size:12.6px;line-height:1.38;color:#23303c;margin-top:1px}
+.g{font-size:11.4px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:5px}
+.g-s{background:#e3eefa;color:#2b5d94}.g-j{background:#fbe7e2;color:#a3301c}
+.row{display:flex;gap:9px;padding:5px 0;border-top:1px dashed #dfe3e8}
+.row:first-of-type{border-top:none}
+.row .l{flex:0 0 58px;font-size:12.6px;font-weight:700;color:var(--navy);padding-top:1px}
+.cond{display:flex;gap:8px;padding:4px 0;align-items:flex-start}
+.chip{flex:0 0 auto;min-width:26px;text-align:center;font-size:12.2px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:1px 6px;margin-top:1px}
+.chip.a{background:#8c96a1}
+.prompt{border:1px solid #d5dae0;border-radius:8px;padding:6px 9px;background:#fff}
+.prompt .fx{font-size:12.4px;color:var(--sub);background:var(--fixed);border-radius:5px;padding:3px 7px}
+.prompt .rc{margin-top:6px;border:1.8px solid var(--acc);background:var(--acc-bg);border-radius:6px;padding:5px 8px}
+.prompt .rc b{font-size:13.2px;color:#8f2412}
+.prompt .rc .ln{font-size:12.4px;color:#23303c;margin:2px 0 5px}
+.pills{display:flex;gap:6px}
+.pills span{flex:1;text-align:center;font-size:12.2px;font-weight:700;color:#8f2412;background:#fff;border:1px solid #e9b6ab;border-radius:5px;padding:2px 0}
+.out{margin-top:7px;font-size:13.4px;font-weight:700;text-align:center;color:var(--navy)}
+.out small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.spread{position:absolute;font-size:13px;font-weight:600;color:#8f2412;text-align:center}
+.legend{position:absolute;display:flex;gap:22px;font-size:12.6px;color:#3b4652;align-items:center}
+.legend i{display:inline-block;width:22px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1.4px solid}
+.legend .fixed{background:var(--fixed);border-color:var(--fixed-b)}
+.legend .acc{background:var(--acc-bg);border-color:var(--acc)}
+.legend .grn{background:var(--grn-bg);border-color:var(--grn)}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body>
+
+<div class="box fixedbox" style="left:18px;top:16px;width:348px;height:508px">
+  <h4><span class="num">1</span>Knowledge base<span class="tag">built and frozen by the team</span></h4>
+  <p><b>28 items</b> on late-Joseon institutions and life. Each checked fact is rewritten as each character would know it.</p>
+  <div class="card">
+    <div class="it">K2 Bedchamber service and the law</div>
+    <div class="fact"><b>Fact</b>An official who sleeps with a courtesan: 60 strokes (Great Ming Code). Service is a custom.</div>
+    <div class="ver"><div class="avatar"><img src="assets/cast_byeon.png" style="width:125%;left:-12%;top:-4%"></div><div><span class="who">Byeon</span><span class="how">knows the statute</span><span class="g g-j">brake</span><div class="tx">“…the code has an article giving sixty strokes to an official who sleeps with a courtesan…”</div></div></div><div class="ver"><div class="avatar"><img src="assets/cast_chunhyang.png" style="width:150%;left:-25%;top:-2%"></div><div><span class="who">Chunhyang</span><span class="how">knows by hearsay</span><span class="g g-s">means</span><div class="tx">“…I do not know whether it is law.”</div></div></div><div class="ver"><div class="avatar"><img src="assets/cast_wolmae.png" style="width:140%;left:-22%;top:-2%"></div><div><span class="who">Wolmae</span><span class="how">knows by experience</span><span class="g g-s">means</span><div class="tx">“…the code even has an article saying an official who sleeps with a courtesan is beaten…”</div></div></div><div class="ver" style="opacity:.55"><div class="avatar"><img src="assets/cast_mongryong.png" style="width:150%;left:-25%;top:-6%"></div><div><span class="who">Mongryong</span><span class="how">no access to this item</span></div></div>
+  </div>
+  <p class="k" style="margin-top:8px;line-height:1.5"><b>77 character versions</b> · Byeon 23, Chunhyang 17, Mongryong 15 (+2), Wolmae 20<br><b>Function tags</b> · brake 27, deadline 7, means 43</p>
+</div>
+
+<div class="box" style="left:398px;top:16px;width:312px;height:196px">
+  <h4><span class="num">2</span>Retrieval<span class="tag">every scene · every actor on stage</span></h4>
+  <div class="row"><div class="l">Query</div><p>The director's scene header<br><span class='k'>time · place · cast · situation</span></p></div>
+  <div class="row"><div class="l">Pool</div><p>That character's versions only<br><span class='k'>others' versions stay hidden</span></p></div>
+  <div class="row"><div class="l">Scoring</div><p>BM25 over title and text<br><span class='k'>Korean character bigrams</span></p></div>
+</div>
+
+<div class="box accbox" style="left:398px;top:234px;width:312px;height:290px">
+  <h4><span class="num">3</span>Pick three<span class="tag">differs by condition</span></h4>
+  <div class="cond"><span class="chip a">A</span><p>No retrieval. Basic knowledge is removed too.</p></div><div class="cond"><span class="chip">B</span><p>The three highest scores.</p></div><div class="cond"><span class="chip">C</span><p>Scores are divided by (1 + times already recalled)²; the third item comes from a function the first two lack.</p></div><div class="cond"><span class="chip">C+Spread</span><p>As C, and heard facts join the pool.</p></div>
+</div>
+
+<div class="box" style="left:742px;top:16px;width:340px;height:236px">
+  <h4><span class="num">4</span>Actor prompt<span class="tag">Actor AI · Sonnet 5.5</span></h4>
+  <div class="prompt">
+    <div class="fx">Character sheet · basic knowledge · past scenes · current scene</div>
+    <div class="rc"><b>[Things you may recall]</b><div class="ln">“Whether to use them is your decision as the character.”</div><div class="pills"><span>Item 1</span><span>Item 2</span><span>Item 3</span></div></div>
+  </div>
+  <div class="out">↓<br>speech · action · inner thought</div>
+</div>
+
+<div class="box grnbox" style="left:742px;top:274px;width:340px;height:250px">
+  <h4><span class="num">5</span>Records<span class="tag">every scene</span></h4>
+  <p><b>Retrieval log</b> · scene, character, query, items, scores</p>
+  <p style="margin-top:5px"><b>Recorder AI</b> · for each item used: where (speech, action, inner thought) and how (follow, go against, repurpose)</p>
+  <p style="margin-top:5px"><b>Spread</b> · a fact said aloud is stored as “heard from …” and joins each listener's pool (C+Spread)</p>
+</div>
+
+<svg width="1100" height="588">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22324a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8432f"/></marker>
+  </defs>
+  <!-- ① → ② -->
+  <path d="M368,78 L394,78" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ② → ③ -->
+  <path d="M554.0,213 L554.0,230" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ③ → ④ -->
+  <path d="M712,278 C730,278 720,134 738,134" stroke="#c8432f" stroke-width="2.2" fill="none" marker-end="url(#ahr)"/>
+  <!-- ④ → ⑤ -->
+  <path d="M912.0,253 L912.0,270" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ⑤ → ② (전파) -->
+  <path d="M912.0,526 L912.0,546 L376,546 L376,134 L394,134" stroke="#c8432f" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ahr)"/>
+</svg>
+<div class="spread" style="left:388px;top:554px;width:534.0px">C+Spread: heard facts join the pool</div>
+<div class="legend" style="left:22px;top:556px"><span><i class="fixed"></i>held fixed</span><span><i class="acc"></i>changes by condition</span><span><i class="grn"></i>records kept</span></div>
+</body></html>

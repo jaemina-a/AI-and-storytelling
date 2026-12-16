@@ -1,0 +1,11 @@
+Built-in imagegen; generated 2026-11-29.
+
+CAST
+Use case: illustration-story
+Asset type: four-character portrait strip embedded within an academic AI architecture diagram.
+Primary request: Four distinct late-Joseon Korean literary characters in a single horizontal evenly spaced row. Each is a standalone waist-up portrait facing slightly forward; adult human proportions, matching head sizes and baseline. From left to right: (1) magistrate Byeon Hak-do, Korean man in his 40s, neat black mustache, burgundy official robe and black winged samo official hat; (2) Chunhyang, adult Korean woman in her 20s, neat pinned black hair, ivory jeogori with muted teal collar and muted teal chima; (3) Yi Mong-ryong, adult Korean young man in his 20s, pale blue scholar robe and black gat hat; (4) Wolmae, Korean older woman in her 50s, hair in low bun, muted ochre jeogori and grey-green chima. All fully clothed.
+Style/medium: sophisticated flat-shape editorial illustration with precise fine dark outlines, very restrained fabric texture, natural adult proportions. Professional academic publication art, no cute/chibi/anime style, no 3D, no emojis.
+Composition/framing: wide horizontal 3:1 layout. Each portrait centered respectively at 12.5%,37.5%,62.5%,87.5% of width. Equal scale, separate silhouettes, clear empty space between figures, hats not touching neighboring portraits. Cleanly cut bottom at waist. No panels, circles, decorative framing, or props.
+Palette: desaturated teal #387E80, muted burgundy #963F49, pale blue #8AA6BF, ochre #B18B57, dark slate #263746.
+Background: genuinely transparent.
+Text: absolutely none. No names, labels, letters, numbers, captions, watermarks.

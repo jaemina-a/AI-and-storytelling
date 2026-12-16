@@ -1,0 +1,29 @@
+# OS / editor / Office
+.DS_Store
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / build intermediates
+node_modules/
+tmp/
+
+# Secrets
+.env
+.env.*
+
+# Copyrighted course readings (scanned books) — never publish
+수업자료/
+
+# Source scan of the Gyeongpan 30-leaf Hyogyo edition (rights of the scan not confirmed)
+output/pdf/chunhyangjeon_gyeongpan30_hyogyo.pdf
+
+# Experiment data and run logs: kept locally until the report is final, not published
+experiment/runs/
+experiment/logs/
+
+# Video: intermediate sources and drafts; only the finished video will be added later
+output/video/

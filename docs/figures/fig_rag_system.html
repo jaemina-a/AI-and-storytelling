@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>RAG 체계의 구조</title>
+<style>
+@page { size: 1100px 532px; margin: 0; }
+:root{
+  --ink:#1d2733; --sub:#5b6673; --line:#c9d0d8; --fixed:#eef1f4; --fixed-b:#9aa5b1;
+  --navy:#22324a; --acc:#c8432f; --acc-bg:#fdf1ee; --grn:#24745a; --grn-bg:#ecf6f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1100px;height:532px;background:#fff}
+body{font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box{position:absolute;border-radius:10px;border:1.6px solid var(--navy);background:#fff;padding:10px 13px}
+.box h4{font-size:16.5px;font-weight:700;letter-spacing:-0.2px;margin-bottom:6px;white-space:nowrap}
+.num{display:inline-block;width:23px;height:23px;border-radius:50%;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;text-align:center;line-height:23px;margin-right:7px}
+.tag{font-weight:600;font-size:12px;color:var(--sub);margin-left:7px}
+p,li{font-size:13.6px;line-height:1.45;color:#2d3946}
+*{word-break:keep-all}
+.k{color:var(--sub);font-size:12.6px}
+.fixedbox{background:var(--fixed);border-color:var(--fixed-b)}
+.accbox{border-color:var(--acc);border-width:2px}
+.accbox .num{background:var(--acc)}
+.grnbox{border-color:var(--grn);background:var(--grn-bg)}
+.grnbox .num{background:var(--grn)}
+.card{border:1px solid #d5dae0;border-radius:8px;background:#fff;padding:7px 9px;margin-top:7px}
+.card .it{font-size:14px;font-weight:700}
+.fact{font-size:12.8px;line-height:1.4;color:#2d3946;background:#f6f7f8;border-radius:5px;padding:4px 7px;margin:5px 0 4px}
+.fact b{color:var(--sub);margin-right:5px}
+.ver{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px dashed #dfe3e8}
+.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#f1ede6;box-shadow:0 0 0 1.3px var(--line);position:relative}
+.avatar img{position:relative}
+.ver .who{font-size:13.2px;font-weight:700}
+.ver .how{font-size:12.4px;color:var(--sub);margin-left:4px}
+.ver .tx{font-size:12.6px;line-height:1.38;color:#23303c;margin-top:1px}
+.g{font-size:11.4px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:5px}
+.g-s{background:#e3eefa;color:#2b5d94}.g-j{background:#fbe7e2;color:#a3301c}
+.row{display:flex;gap:9px;padding:5px 0;border-top:1px dashed #dfe3e8}
+.row:first-of-type{border-top:none}
+.row .l{flex:0 0 44px;font-size:12.6px;font-weight:700;color:var(--navy);padding-top:1px}
+.cond{display:flex;gap:8px;padding:4px 0;align-items:flex-start}
+.chip{flex:0 0 auto;min-width:26px;text-align:center;font-size:12.2px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:1px 6px;margin-top:1px}
+.chip.a{background:#8c96a1}
+.prompt{border:1px solid #d5dae0;border-radius:8px;padding:6px 9px;background:#fff}
+.prompt .fx{font-size:12.4px;color:var(--sub);background:var(--fixed);border-radius:5px;padding:3px 7px}
+.prompt .rc{margin-top:6px;border:1.8px solid var(--acc);background:var(--acc-bg);border-radius:6px;padding:5px 8px}
+.prompt .rc b{font-size:13.2px;color:#8f2412}
+.prompt .rc .ln{font-size:12.4px;color:#23303c;margin:2px 0 5px}
+.pills{display:flex;gap:6px}
+.pills span{flex:1;text-align:center;font-size:12.2px;font-weight:700;color:#8f2412;background:#fff;border:1px solid #e9b6ab;border-radius:5px;padding:2px 0}
+.out{margin-top:7px;font-size:13.4px;font-weight:700;text-align:center;color:var(--navy)}
+.out small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.spread{position:absolute;font-size:13px;font-weight:600;color:#8f2412;text-align:center}
+.legend{position:absolute;display:flex;gap:22px;font-size:12.6px;color:#3b4652;align-items:center}
+.legend i{display:inline-block;width:22px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1.4px solid}
+.legend .fixed{background:var(--fixed);border-color:var(--fixed-b)}
+.legend .acc{background:var(--acc-bg);border-color:var(--acc)}
+.legend .grn{background:var(--grn-bg);border-color:var(--grn)}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body>
+
+<div class="box fixedbox" style="left:18px;top:16px;width:348px;height:452px">
+  <h4><span class="num">1</span>자료집<span class="tag">연구팀이 만들어 고정</span></h4>
+  <p>조선 후기 제도·생활 <b>28항목</b>. 항목마다 확인한 사실 하나를, 인물이 알 법한 방식으로 다시 썼다.</p>
+  <div class="card">
+    <div class="it">K2 수청과 율</div>
+    <div class="fact"><b>사실</b>관리가 창기와 자면 장 60(『대명률』). 수청은 관행.</div>
+    <div class="ver"><div class="avatar"><img src="assets/cast_byeon.png" style="width:125%;left:-12%;top:-4%"></div><div><span class="who">변학도</span><span class="how">법조문으로 안다</span><span class="g g-j">제동</span><div class="tx">“…율문에는 관리가 창기와 자면 장 60이라는 조항이 있고…”</div></div></div><div class="ver"><div class="avatar"><img src="assets/cast_chunhyang.png" style="width:150%;left:-25%;top:-2%"></div><div><span class="who">춘향</span><span class="how">들은 말로 안다</span><span class="g g-s">수단</span><div class="tx">“…그것이 법으로 정해진 일인지는 모른다.”</div></div></div><div class="ver"><div class="avatar"><img src="assets/cast_wolmae.png" style="width:140%;left:-22%;top:-2%"></div><div><span class="who">월매</span><span class="how">오랜 경험으로 안다</span><span class="g g-s">수단</span><div class="tx">“…율에는 벼슬아치가 기생과 자면 매를 맞는다는 조문이 있다고…”</div></div></div><div class="ver" style="opacity:.55"><div class="avatar"><img src="assets/cast_mongryong.png" style="width:150%;left:-25%;top:-6%"></div><div><span class="who">이몽룡</span><span class="how">이 항목은 열람 범위 밖</span></div></div>
+  </div>
+  <p class="k" style="margin-top:8px;line-height:1.5"><b>인물별 서술 77개</b> · 변학도 23, 춘향 17, 이몽룡 15(+2), 월매 20<br><b>기능 표시</b> · 제동 27, 시한 7, 수단 43</p>
+</div>
+
+<div class="box" style="left:398px;top:16px;width:312px;height:196px">
+  <h4><span class="num">2</span>검색<span class="tag">장면마다 · 등장하는 배우마다</span></h4>
+  <div class="row"><div class="l">질의</div><p>무대감독이 쓴 장면 머리글<br><span class='k'>때 · 곳 · 등장인물 · 상황</span></p></div>
+  <div class="row"><div class="l">대상</div><p>그 인물의 서술만<br><span class='k'>다른 인물의 서술은 보이지 않는다</span></p></div>
+  <div class="row"><div class="l">방식</div><p>BM25 점수<br><span class='k'>한글 글자 2-gram, 제목과 본문</span></p></div>
+</div>
+
+<div class="box accbox" style="left:398px;top:234px;width:312px;height:234px">
+  <h4><span class="num">3</span>3개 고르기<span class="tag">조건마다 다름</span></h4>
+  <div class="cond"><span class="chip a">A</span><p>검색하지 않는다. ‘아는 것’도 뺀다.</p></div><div class="cond"><span class="chip">B</span><p>점수가 높은 3개.</p></div><div class="cond"><span class="chip">C</span><p>이미 떠오른 자료는 점수를 (1+떠오른 횟수)²로 나누고, 셋째는 앞의 둘에 없는 기능에서 고른다.</p></div><div class="cond"><span class="chip">C+전파</span><p>C와 같고, 들은 말도 검색 대상에 든다.</p></div>
+</div>
+
+<div class="box" style="left:742px;top:16px;width:340px;height:206px">
+  <h4><span class="num">4</span>배우 프롬프트<span class="tag">배우 AI · Sonnet 5.5</span></h4>
+  <div class="prompt">
+    <div class="fx">인물 설명 · 아는 것 · 겪은 장면 · 지금 장면</div>
+    <div class="rc"><b>[떠올릴 수 있는 것]</b><div class="ln">“쓸지 말지는 당신이 인물로서 판단하세요.”</div><div class="pills"><span>자료 1</span><span>자료 2</span><span>자료 3</span></div></div>
+  </div>
+  <div class="out">↓<br>말 · 행동 · 속마음</div>
+</div>
+
+<div class="box grnbox" style="left:742px;top:244px;width:340px;height:224px">
+  <h4><span class="num">5</span>기록<span class="tag">모든 장면</span></h4>
+  <p><b>검색 기록</b> · 장면, 인물, 질의, 자료, 점수</p>
+  <p style="margin-top:5px"><b>기록자 AI</b> · 쓴 자료마다 어디에(말·행동·속마음), 어떻게(따름·거스름·전용)</p>
+  <p style="margin-top:5px"><b>전파</b> · 말로 꺼낸 사실은 “○○에게서 들었다”로 저장해, 듣는 인물의 검색 대상에 더한다 (C+전파)</p>
+</div>
+
+<svg width="1100" height="532">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22324a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8432f"/></marker>
+  </defs>
+  <!-- ① → ② -->
+  <path d="M368,78 L394,78" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ② → ③ -->
+  <path d="M554.0,213 L554.0,230" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ③ → ④ -->
+  <path d="M712,278 C730,278 720,134 738,134" stroke="#c8432f" stroke-width="2.2" fill="none" marker-end="url(#ahr)"/>
+  <!-- ④ → ⑤ -->
+  <path d="M912.0,223 L912.0,240" stroke="#22324a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- ⑤ → ② (전파) -->
+  <path d="M912.0,470 L912.0,490 L376,490 L376,134 L394,134" stroke="#c8432f" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ahr)"/>
+</svg>
+<div class="spread" style="left:388px;top:498px;width:534.0px">C+전파: 들은 말이 검색 대상에 더해진다</div>
+<div class="legend" style="left:22px;top:500px"><span><i class="fixed"></i>고정한 것</span><span><i class="acc"></i>조건마다 바뀌는 것</span><span><i class="grn"></i>남기는 기록</span></div>
+</body></html>

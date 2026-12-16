@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Story Generation</title>
+<style>
+@page { size: 1600px 930px; margin: 0; }
+:root{
+  --ink:#1d2733; --sub:#5b6673; --line:#c9d0d8; --fixed:#eef1f4; --fixed-b:#9aa5b1;
+  --navy:#22324a; --acc:#c8432f; --acc-bg:#fdf1ee; --grn:#24745a; --grn-bg:#ecf6f1; --hid:#8c96a1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:930px;background:#fff}
+body{font-family:"Helvetica Neue","Arial",sans-serif;color:var(--ink);position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.abs{position:absolute}
+.panel{position:absolute;border:1px solid #dfe3e8;border-radius:14px;background:#fbfcfd}
+.ptitle{position:absolute;font-size:21px;font-weight:700;letter-spacing:-0.3px}
+.ptitle small{font-weight:500;color:var(--sub);font-size:15px;margin-left:6px}
+.box{position:absolute;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:10px 14px}
+.box h4{font-size:15.5px;font-weight:700;margin-bottom:5px;letter-spacing:-0.2px}
+.box h4 .tag{font-weight:600;font-size:12px;color:#fff;background:var(--navy);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.box p,.box li{font-size:13.2px;line-height:1.5;color:#2d3946}
+.box .k{color:var(--sub);font-size:12.5px}
+.step{border-color:var(--navy);border-width:1.8px}
+.num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:24px;margin-right:7px}
+.green{border-color:var(--grn);background:var(--grn-bg)}
+.green .num{background:var(--grn)}
+.fixed{background:var(--fixed);border-color:var(--fixed-b)}
+.acc{border-color:var(--acc);border-width:2px;background:#fff}
+.hidden{border:1.8px dashed var(--hid);background:#f6f7f8}
+.label{font-size:11.5px;font-weight:700;letter-spacing:0.3px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.l-fixed{background:#dfe4ea;color:#45515e}
+.l-acc{background:var(--acc);color:#fff}
+.l-pub{background:#e3e9f2;color:var(--navy)}
+.l-hid{background:#e5e7ea;color:#6b7580}
+.l-grn{background:var(--grn);color:#fff}
+q{quotes:"“" "”"}
+.quote{font-size:13.4px;line-height:1.55;color:#23303c}
+mark{background:#ffd9cf;color:#8f2412;padding:0 2px;border-radius:3px;font-weight:700}
+.toggle{display:flex;gap:5px;margin:4px 0 8px}
+.toggle span{font-size:12px;border:1px solid #d7dce2;border-radius:12px;padding:2px 9px;color:#6b7580;background:#fff}
+.toggle span.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.doc{border:1px solid #e2e6ea;border-radius:7px;padding:6px 9px;margin-bottom:6px;background:#fff}
+.doc b{font-size:13px}
+.doc .g{font-size:11px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.g-s{background:#e3eefa;color:#2b5d94}.g-j{background:#fbe7e2;color:#a3301c}.g-t{background:#f6efd9;color:#8a6510}
+.doc p{font-size:12.4px;line-height:1.45;margin-top:2px}
+.doc.hot{border:2px solid var(--acc);background:var(--acc-bg)}
+.note{font-size:11.8px;color:var(--sub);line-height:1.45}
+.avatar{border-radius:50%;overflow:hidden;background:#f1ede6;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.avatar img{width:100%;position:relative}
+.legend{position:absolute;display:flex;gap:26px;font-size:13px;color:#3b4652;align-items:center}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body>
+
+<!-- ============ (a) ============ -->
+<div class="panel" style="left:24px;top:22px;width:560px;height:840px"></div>
+<div class="ptitle" style="left:46px;top:40px">(a) The cycle of one scene <small>repeated for scenes 1–15</small></div>
+
+<div class="box step" style="left:112px;top:118px;width:440px;height:102px">
+  <h4><span class="num">1</span>Open scene <span class="tag">Director AI · Fable 5.2</span></h4>
+  <p><span class="k">Gets</span> earlier speech, actions, results; office calendar (roll calls, reviews, tour); world facts</p>
+  <p><span class="k">Sets</span> time · place · cast (1–3) · situation</p>
+</div>
+
+<div class="box step" style="left:112px;top:262px;width:440px;height:190px">
+  <h4><span class="num">2</span>Actor turns <span class="tag">Actor AI × 4 · Sonnet 5.5</span></h4>
+  <p>The cast speaks in turn, two rounds. Each turn recalls <b style="color:var(--acc)">3 items from the character's own knowledge base</b> and writes <b>speech · action · inner thought</b>. → (b)</p>
+  <div class="abs" style="left:16px;top:108px;display:flex;gap:16px">
+    <div style="text-align:center"><div class="avatar" style="width:58px;height:58px"><img src="assets/cast_byeon.png" style="width:125%;left:-12%;top:-4%"></div><div class="note" style="margin-top:2px">Byeon</div></div>
+    <div style="text-align:center"><div class="avatar" style="width:58px;height:58px"><img src="assets/cast_chunhyang.png" style="width:150%;left:-25%;top:-2%"></div><div class="note" style="margin-top:2px">Chunhyang</div></div>
+    <div style="text-align:center"><div class="avatar" style="width:58px;height:58px"><img src="assets/cast_mongryong.png" style="width:150%;left:-25%;top:-6%"></div><div class="note" style="margin-top:2px">Mongryong</div></div>
+    <div style="text-align:center"><div class="avatar" style="width:58px;height:58px"><img src="assets/cast_wolmae.png" style="width:140%;left:-22%;top:-2%"></div><div class="note" style="margin-top:2px">Wolmae</div></div>
+  </div>
+</div>
+
+<div class="box step" style="left:112px;top:494px;width:440px;height:104px">
+  <h4><span class="num">3</span>Close scene <span class="tag">Director AI</span></h4>
+  <p>From speech and action only, writes the result, time passed, status changes, and open threads. <b>Never sees inner thoughts.</b></p>
+</div>
+
+<div class="box step green" style="left:112px;top:640px;width:440px;height:118px">
+  <h4><span class="num">4</span>Record <span class="tag" style="background:var(--grn)">Recorder AI · Sonnet 5.5</span></h4>
+  <p>Codes who used which item, where (speech / action / inner), and how (follow / go against / repurpose). Does not affect the story.</p>
+  <p style="color:var(--acc)"><b>C+Spread</b>: facts said aloud are stored for the listeners</p>
+</div>
+
+<!-- timeline -->
+<div class="abs note" style="left:112px;top:790px;width:440px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span><b style="color:var(--ink)">t = 1</b> month 3, year 1</span><span>month 9, year 2 <b style="color:var(--ink)">t = 15</b></span>
+  </div>
+</div>
+<div class="abs note" style="left:112px;top:840px;width:440px">Only scene 1 is written by the team; the AI makes the rest.</div>
+
+<!-- ============ (b) ============ -->
+<div class="panel" style="left:612px;top:22px;width:964px;height:840px;background:#fff"></div>
+<div class="ptitle" style="left:634px;top:40px">(b) One turn up close: when recalled material becomes a choice</div>
+<div class="abs note" style="left:636px;top:74px;font-size:13px">Condition C · story C-01 · scene 1 · Byeon's second turn (speech, action, inner thought translated from the AI's Korean; scene and items abridged)</div>
+
+<!-- inputs -->
+<div class="box" style="left:636px;top:104px;width:392px;height:84px">
+  <h4 style="font-size:14px">Current scene <span class="label l-pub">Director</span></h4>
+  <p>Office yard, day after roll call. Byeon demands bedchamber service; Chunhyang refuses: she is pledged to another.</p>
+</div>
+<div class="box" style="left:636px;top:198px;width:392px;height:76px">
+  <h4 style="font-size:14px">Previous line <span class="label l-pub">Chunhyang</span></h4>
+  <p class="quote"><q>I will gladly take the penalty for missing roll call, but I cannot serve your bedchamber.</q></p>
+</div>
+<div class="box fixed" style="left:636px;top:284px;width:392px;height:104px">
+  <h4 style="font-size:14px">Personality layer <span class="label l-fixed">fixed</span></h4>
+  <p>Likes women, cannot bear to have his will bent, pushes through stubbornly once he decides. Values face and reputation.</p>
+</div>
+<div class="box acc" style="left:636px;top:398px;width:392px;height:362px">
+  <h4 style="font-size:14px">Knowledge layer: 3 recalled items <span class="label l-acc">varies by condition</span></h4>
+  <div class="toggle"><span>A none</span><span>B relevance</span><span class="on">C mixed function</span><span>C+Spread</span></div>
+  <div class="doc"><b>Courtesans and roll call</b><span class="g g-s">means</span><p>Courtesans belong to the office register; roll call is held on the 1st and 15th.</p></div>
+  <div class="doc"><b>Bedchamber service and the law</b><span class="g g-j">brake</span><p>It is an old custom, but the code gives 60 strokes to an official who sleeps with a courtesan.</p></div>
+  <div class="doc hot"><b>The magistrate's power to punish</b><span class="g g-t">deadline</span><p>A magistrate may decide <mark>up to 50 strokes</mark>; more is excessive. Flogging cases must be judged within ten days.</p></div>
+  <p class="note" style="margin-top:2px">At the same point, condition B recalled "regulation of punishment tools" (brake) instead, and that Byeon put off the flogging.</p>
+</div>
+<div class="box fixed" style="left:636px;top:770px;width:392px;height:76px">
+  <h4 style="font-size:14px">Memory <span class="label l-fixed">accumulates</span></h4>
+  <p>Story so far · record of scenes it appeared in (incl. its own inner thoughts)</p>
+</div>
+
+<!-- actor -->
+<div class="abs" style="left:1072px;top:330px;width:150px;text-align:center">
+  <div class="avatar" style="width:132px;height:132px;margin:0 auto;box-shadow:0 0 0 3px var(--navy)"><img src="assets/cast_byeon.png" style="width:122%;left:-11%;top:-3%"></div>
+  <div style="font-size:16px;font-weight:700;margin-top:8px">Byeon</div>
+  <div class="note">Actor AI · Sonnet 5.5</div>
+</div>
+
+<!-- outputs -->
+<div class="box" style="left:1262px;top:146px;width:296px;height:120px;border-color:var(--navy)">
+  <h4 style="font-size:14px">Speech <span class="label l-pub">public</span></h4>
+  <p class="quote"><q>…You said yourself you would gladly take the penalty for missing roll call, so I will deal with that first. Clerk of punishments, prepare <mark>thirty strokes</mark> for missing roll call…</q></p>
+</div>
+<div class="box" style="left:1262px;top:276px;width:296px;height:84px;border-color:var(--navy)">
+  <h4 style="font-size:14px">Action <span class="label l-pub">public</span></h4>
+  <p class="quote">Points the folded fan at the clerk and gives the order without raising his voice.</p>
+</div>
+<div class="box hidden" style="left:1262px;top:370px;width:296px;height:124px">
+  <h4 style="font-size:14px;color:#4b5560">Inner thought <span class="label l-hid">hidden</span></h4>
+  <p class="quote"><q>If I flog her for refusing my bed, tongues will wag. But <mark>for missing roll call, within fifty strokes,</mark> no one can fault me.</q></p>
+</div>
+<div class="box green" style="left:1262px;top:518px;width:296px;height:84px">
+  <h4 style="font-size:14px;color:var(--grn)">Recorder's code <span class="label l-grn">record</span></h4>
+  <p>"Power to punish" → <b>speech</b> · <b>repurpose</b><br>(flogging set for roll call, not the refusal)</p>
+</div>
+<div class="box" style="left:1262px;top:624px;width:296px;height:96px;border-style:solid;border-color:#d9dee4;background:#fafbfc">
+  <h4 style="font-size:14px">What stays in the story</h4>
+  <p>Scene 3: thirty strokes are given <b>"for the one offense of missing roll call."</b> The demand stays in force.</p>
+</div>
+
+<!-- legend -->
+<div class="legend" style="left:40px;top:880px">
+  <span><i style="background:var(--fixed);border:1.5px solid var(--fixed-b)"></i>Same in all conditions</span>
+  <span><i style="background:#fff;border:2px solid var(--acc)"></i>Varies by condition (character knowledge)</span>
+  <span><i style="background:#f6f7f8;border:1.8px dashed var(--hid)"></i>Hidden from other characters and the director</span>
+  <span><i style="background:var(--grn-bg);border:1.5px solid var(--grn)"></i>Research record (does not affect the story)</span>
+</div>
+
+<svg width="1600" height="930">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22324a"/></marker>
+    <marker id="ahg" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c96a1"/></marker>
+    <marker id="aha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8432f"/></marker>
+  </defs>
+  <!-- (a) down arrows -->
+  <path d="M332,220 L332,258" stroke="#22324a" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M332,452 L332,490" stroke="#22324a" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M332,598 L332,636" stroke="#22324a" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- loop -->
+  <path d="M112,700 L68,700 Q58,700 58,690 L58,180 Q58,170 68,170 L106,170" fill="none" stroke="#22324a" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="44" y="440" font-size="13.5" font-weight="700" fill="#22324a" transform="rotate(-90 44 440)" text-anchor="middle">next scene (t+1)</text>
+  <!-- timeline dots -->
+  <g>
+    <line x1="120" y1="822" x2="544" y2="822" stroke="#c9d0d8" stroke-width="2"/>
+    <g fill="#22324a">
+      <circle cx="120" cy="822" r="6"/>
+      <circle cx="150.3" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="180.6" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="210.9" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="241.1" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="271.4" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="301.7" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="332" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="362.3" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="392.6" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="422.9" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="453.1" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="483.4" cy="822" r="4.5" fill="#9aa5b1"/><circle cx="513.7" cy="822" r="4.5" fill="#9aa5b1"/>
+      <circle cx="544" cy="822" r="6"/>
+    </g>
+  </g>
+  <!-- zoom connectors from step 2 to panel b -->
+  <path d="M552,262 L612,24" stroke="#b9c1ca" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+  <path d="M552,452 L612,860" stroke="#b9c1ca" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+  <!-- (b) inputs -> actor -->
+  <g stroke="#9aa5b1" stroke-width="1.6" fill="none">
+    <path d="M1028,146 C1050,146 1050,396 1072,396"/>
+    <path d="M1028,236 C1050,236 1050,396 1072,396"/>
+    <path d="M1028,336 C1050,336 1050,396 1072,396"/>
+    <path d="M1028,808 C1050,808 1050,396 1072,396"/>
+  </g>
+  <path d="M1028,579 C1050,579 1050,396 1068,396" stroke="#c8432f" stroke-width="2.4" fill="none" marker-end="url(#aha)"/>
+  <!-- actor -> outputs -->
+  <g stroke="#22324a" stroke-width="1.8" fill="none">
+    <path d="M1222,396 C1242,396 1242,206 1258,206" marker-end="url(#ah)"/>
+    <path d="M1222,396 C1242,396 1242,318 1258,318" marker-end="url(#ah)"/>
+  </g>
+  <path d="M1222,396 C1242,396 1242,432 1258,432" stroke="#8c96a1" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#ahg)"/>
+  <!-- outputs -> record -->
+  <path d="M1410,494 L1410,514" stroke="#24745a" stroke-width="1.8" marker-end="url(#ah)"/>
+  <path d="M1410,602 L1410,620" stroke="#9aa5b1" stroke-width="1.8" marker-end="url(#ahg)"/>
+  <!-- highlight link: J1 doc -> inner -->
+  <path d="M1028,652 C1150,652 1190,540 1258,486" stroke="#c8432f" stroke-width="1.6" stroke-dasharray="6 5" fill="none" marker-end="url(#aha)"/>
+  <text x="1147" y="560" font-size="12.5" fill="#c8432f" font-weight="700" text-anchor="middle">item → thought → speech</text>
+</svg>
+</body></html>
